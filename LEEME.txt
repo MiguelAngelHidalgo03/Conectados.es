@@ -1,0 +1,13 @@
+Conectados · Parche V4 sobre la V3 de Conectados
+
+Extrae este ZIP dentro de la carpeta que contiene el index.html de la V3.
+Acepta sustituir los archivos coincidentes y conserva el resto.
+
+Sirve la carpeta desde la terminal con «python -m http.server 8000»
+(o «py -m http.server 8000» en Windows) y abre http://localhost:8000/.
+
+La web generada usa HTML, CSS y JavaScript. La documentación está en
+«documentacion/». Si editas el contenido de «fuente/», puedes regenerar
+las páginas con «node fuente/generar.mjs .» desde esa misma carpeta.
+
+El ZIP contiene únicamente altas y modificaciones respecto a la V3.
