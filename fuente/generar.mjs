@@ -1,3 +1,5 @@
+import { escena } from './escenas.mjs';
+import { ejemplo, retos } from './retos.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -52,17 +54,17 @@ function header(route, { page, assets }, event) {
     <summary>Edades</summary>
     <div class="nav-ages-list">
       ${grupos.map((group) => `<a href="${page(`edades/${group.id}`)}"${route === `edades/${group.id}` ? ' aria-current="page"' : ''}><strong>${group.edad} años</strong><span>${group.nombre}</span></a>`).join('')}
-      <a class="nav-ages-all" href="${page('edades')}"${route === 'edades' ? ' aria-current="page"' : ''}>Ver todos los grupos</a>
+      <a class="nav-ages-all" href="${page('edades')}"${route === 'edades' ? ' aria-current="page"' : ''}>${route.startsWith('edades') ? 'Comparar edades' : 'Ver todos los grupos'}</a>
     </div>
   </details>`;
   const brand = event
     ? `<a class="brand brand-xperience" href="${page('eventos')}" aria-label="Conectados Xperience"><img src="${assets}/marca/xperience-transparente.webp" width="2172" height="724" alt="Conectados Xperience"></a>`
-    : `<a class="brand" href="${page()}" aria-label="Conectados, inicio"><img src="${assets}/conectados.png" width="188" height="33" alt="Conectados.es"></a>`;
+    : `<a class="brand${route === '' ? ' draw10' : ''}" href="${page()}" aria-label="Conectados, inicio"><img src="${assets}/conectados.png" width="188" height="33" alt="Conectados.es"></a>`;
   return `<header class="site-header${event ? ' header-xperience' : ''}"><div class="container header-inner">
     ${brand}
     <nav class="header-social" aria-label="Redes sociales en la cabecera">${socialLinks(true)}</nav>
     <button class="menu-toggle" type="button" aria-controls="menu-principal" aria-expanded="false" hidden><span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menú</span></button>
-    <nav class="site-nav" id="menu-principal" aria-label="Principal">${navLink(page(), 'Inicio', route === '')}${ageMenu}${navLink(page('actividades'), 'Actividades', route === 'actividades')}${navLink(page('centros'), 'Centros', route === 'centros')}${navLink(page('eventos'), 'Xperience', route === 'eventos')}${navLink(page('newsletter'), 'Newsletter', route === 'newsletter')}<a class="button button-small" href="${page('contacto')}"${route === 'contacto' ? ' aria-current="page"' : ''}>Contacto</a></nav>
+    <nav class="site-nav" id="menu-principal" aria-label="Principal">${navLink(page(), 'Inicio', route === '')}${ageMenu}${navLink(page('actividades'), 'Actividades', route === 'actividades')}${navLink(page('eventos'), 'Xperience', route === 'eventos')}<a class="button button-small" href="${page('contacto')}"${route === 'contacto' ? ' aria-current="page"' : ''}>Contacto</a></nav>
   </div></header>`;
 }
 
@@ -88,22 +90,26 @@ function heading(title, intro = '', meta = '') {
   </header>`;
 }
 
-function breadcrumb(links, ancestors, title) {
-  return `<nav class="container breadcrumbs" aria-label="Ruta de navegación"><ol><li><a href="${links.page()}">Inicio</a></li>${ancestors.map(([route, name]) => `<li><a href="${links.page(route)}">${escape(name)}</a></li>`).join('')}<li aria-current="page">${escape(title)}</li></ol></nav>`;
+const projectPhotos = {
+  peque: ['mesa-0', 'Robot educativo siguiendo una pista'],
+  mini: ['mesa-1', 'Impresora 3D fabricando una pieza azul'],
+  creative: ['mesa-2', 'Circuito con una placa y un LED encendido'],
+  professional: ['mesa-3', 'Diseño de un nivel de plataformas en el ordenador'],
+};
+
+function projectPhoto(links, group) {
+  const [file, alt] = projectPhotos[group.id];
+  return `<img class="project-photo" src="${links.assets}/taller/${file}.webp" alt="${alt}" loading="lazy">`;
 }
 
-function figure(assets, group, extraClass = 'age-image') {
-  return `<figure class="${extraClass}"><img src="${assets}/${group.foto}" alt="${escape(group.alt)}" loading="lazy"><figcaption>${escape(group.pie)}</figcaption></figure>`;
-}
-
-function agePicker(links, overview = false) {
-  const title = overview ? 'Elige un tramo' : '¿Qué edad tiene?';
+function agePicker(links) {
+  const title = '¿Qué edad tiene?';
   const tabs = grupos.map((group) => `<a class="age-tab" id="tab-${group.id}" href="#${group.id}" data-age="${group.id}"><span class="age-range"><strong>${group.edad}</strong> años</span><span class="age-name">${group.nombre}</span></a>`).join('');
   const panels = grupos.map((group) => `<article class="age-panel" id="${group.id}">
-    <div class="age-copy"><p class="project-label">Proyecto de ejemplo</p><h3>${group.proyecto}</h3><p>${group.resumen}</p><ul class="subject-list">${group.materias.map((item) => `<li>${item}</li>`).join('')}</ul><a class="button button-outline" href="${links.page(`edades/${group.id}`)}">Conocer ${group.nombre}</a></div>
-    ${figure(links.assets, group)}
+    <div class="age-copy"><h3>${group.titulo}</h3><p>${group.resumen}</p><a class="button button-outline" href="${links.page(`edades/${group.id}`)}">Conocer ${group.nombre}</a></div>
+    ${projectPhoto(links, group)}
   </article>`).join('');
-  return `<section class="container ages-section${overview ? ' ages-overview' : ''}" id="edades" aria-labelledby="edades-titulo"><div class="section-heading age-heading"><div><h2 id="edades-titulo">${title}</h2><p>Elige su edad para ver qué podría construir en el taller.</p></div><a class="text-link" href="${links.page('actividades/extraescolares-tecnologicas')}">Cómo son las extraescolares</a></div><div class="age-tabs" aria-label="Grupos de extraescolares">${tabs}</div><div class="age-panels">${panels}</div></section>`;
+  return `<section class="container ages-section home9" id="edades" aria-labelledby="edades-titulo"><div class="section-heading age-heading"><div><h2 id="edades-titulo">${title}</h2><p>Elige un grupo para conocer el taller.</p></div><a class="text-link" href="${links.page('actividades/extraescolares-tecnologicas')}">Cómo son las extraescolares</a></div><div class="age-tabs" aria-label="Grupos de extraescolares">${tabs}</div><div class="age-panels">${panels}</div></section>`;
 }
 
 function sectionRows(rows) {
@@ -124,19 +130,10 @@ function googleMapsLink(center) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}&query_place_id=${center.placeId}`;
 }
 
-function centerAddresses(links) {
-  return `<div class="locations-grid">${sedes.map((center) => `<article class="location"><div class="location-copy">
-    <h2>${center.nombre}</h2><address>${center.direccion}<br>${center.postal}</address>
-    <a class="center-phone" href="tel:+34${center.telefono.replaceAll(' ', '')}">${center.telefono}</a>
-    <a class="text-link center-email" href="${escape(mailto(center.email, 'Consulta a Conectados'))}" data-email="${center.email}">${center.email}</a>
-    <a class="button button-outline" href="${links.page(`contacto/${center.id}`)}">Ver sede de ${center.nombre}</a>
-  </div></article>`).join('')}</div>`;
-}
-
 function visitCenters(links) {
   return `<div class="locations-grid visit-grid">${sedes.map((center) => `<article class="visit-card">
     <div class="visit-region"><span>${center.provincia}</span><img src="${links.assets}/marca/${center.mapa}" width="${center.dimensiones[0]}" height="${center.dimensiones[1]}" alt="" loading="lazy"></div>
-    <div class="visit-details"><h2><a class="visit-hit" href="${links.page(`contacto/${center.id}`)}">${center.nombre}</a></h2><address>${center.direccion}<br>${center.postal}</address><a class="visit-map" href="${escape(googleMapsLink(center))}" aria-label="Google Maps de Conectados ${center.nombre}">Google Maps</a></div>
+    <div class="visit-details"><h3><a class="visit-hit" href="${links.page(`contacto/${center.id}`)}">${center.nombre}</a></h3><address>${center.direccion}<br>${center.postal}</address><a class="visit-map" href="${escape(googleMapsLink(center))}" aria-label="Google Maps de Conectados ${center.nombre}">Google Maps</a></div>
   </article>`).join('')}</div>`;
 }
 
@@ -146,43 +143,64 @@ function add(route, title, intro, render, options = {}) {
 }
 
 const formatosPortada = [
-  { id: 'extraescolares-tecnologicas', titulo: 'Extraescolares', momento: 'Una tarde a la semana', texto: 'Robótica y programación durante el curso.', imagen: 'montaje-robot.jpg', alt: 'Manos conectando cables a un robot de ruedas' },
-  { id: 'escuela-tecnologicas', titulo: 'Vacaciones', momento: 'Verano, Navidad y Semana Santa', texto: 'Mañanas de proyectos tecnológicos.', imagen: 'prototipo-taller.jpg', alt: 'Dos jóvenes trabajan en un prototipo' },
-  { id: 'sabados-tecnologicos', titulo: 'Sábados', momento: 'Talleres puntuales', texto: 'Para probar una actividad, también en familia.', imagen: 'peque.webp', alt: 'Un niño experimenta con un robot educativo' },
+  { id: 'extraescolares-tecnologicas', titulo: 'Extraescolares', momento: 'Una tarde a la semana', texto: 'Robótica y programación durante el curso.' },
+  { id: 'escuela-tecnologicas', titulo: 'Vacaciones', momento: 'Verano, Navidad y Semana Santa', texto: 'Mañanas de proyectos tecnológicos.' },
+  { id: 'sabados-tecnologicos', titulo: 'Sábados', momento: 'Talleres puntuales', texto: 'Para probar una actividad, también en familia.' },
 ];
 
 add('', 'Escuela tecnológica', 'Extraescolares de robótica, programación y tecnología por edades.', (links) => `
-  ${inicioHero.replace('{{assets}}', links.assets).replace('{{actividades}}', links.page('actividades'))}
-  <section class="container lesson-strip" aria-labelledby="metodo-titulo"><h2 id="metodo-titulo">Así es una clase</h2><ol><li><strong>Montar</strong><span>Un robot, un circuito o una pieza.</span></li><li><strong>Programar</strong><span>Dar instrucciones para que funcione.</span></li><li><strong>Probar</strong><span>Ajustar el proyecto y volver a intentarlo.</span></li></ol></section>
-  ${agePicker(links)}
+  ${inicioHero.replace('{{tools}}', [3,4,1,0].map((n,i)=>{
+    const t=tecnologias[n], g=gruposById[t.grupo];
+    return `<a class="tool13 tool13-${i}" href="${links.page('edades/'+g.id)}" data-group="${g.nombre}" data-age="${g.edad}" data-info="${i===2?'Con Arduino puedes escribir en una pantalla y hacer que el mensaje cambie al acercar la mano a un sensor.':g.descripcionProyecto}" aria-describedby="help13"><span aria-hidden="true">${i===2?'<i class="lcd17"><i>Hola</i></i>':i===3?'<i class="rim17"></i>':''}</span><b>${t.nombre}</b></a>`;
+  }).join(''))}
   <section class="container home-formats" aria-labelledby="actividades-titulo">
     <div class="section-heading"><h2 id="actividades-titulo">Cuándo venir al taller</h2><a class="text-link" href="${links.page('actividades')}">Ver todas las actividades</a></div>
-    <div class="home-format-grid">${formatosPortada.map((format) => `<a class="home-format" href="${links.page(`actividades/${format.id}`)}"><img src="${links.assets}/${format.imagen}" loading="lazy" alt="${format.alt}"><div><p class="home-format-time">${format.momento}</p><h3>${format.titulo}</h3><p>${format.texto}</p></div></a>`).join('')}</div>
-    <div class="home-more"><a href="${links.page('actividades', '#tecnologias')}">Qué se hace en el taller</a><a href="${links.page('actividades/centros-educativos')}">Colegios e institutos</a><a href="${links.page('actividades/escuela-de-adultos')}">Formación para adultos y docentes</a><a href="${links.page('actividades/cursos')}">Cursos a medida</a></div>
-  </section>
-  <section class="centers-section home-centers" aria-labelledby="centros-titulo"><div class="container"><div class="section-heading"><h2 id="centros-titulo">Encuentra tu sede</h2><a class="text-link" href="${links.page('centros')}">Ver ubicación y contactos</a></div><div class="home-locations">${sedes.map((center) => `<a href="${links.page(`contacto/${center.id}`)}"><strong>${center.nombre}</strong><span>${center.direccion}</span></a>`).join('')}</div></div></section>`);
+    <div class="home-format-grid">${formatosPortada.map((format) => `<a class="home-format" href="${links.page(`actividades/${format.id}`)}"><div><p class="home-format-time">${format.momento}</p><h3>${format.titulo}</h3><p>${format.texto}</p></div></a>`).join('')}</div>
+  </section>`);
 
 add('edades', 'Grupos por edades', 'Desde los primeros montajes hasta proyectos propios de programación, electrónica y diseño 3D.', (links) => `
-  <div class="container age-directory-heading">${heading('De un robot a un proyecto propio', 'Cuatro tramos para avanzar desde los montajes guiados hasta la programación, la electrónica y el diseño digital.', 'Grupos por edades')}</div>
-  ${agePicker(links, true)}<div class="container page-end">${callout('¿Y si ya tiene experiencia?', 'Cuéntanos qué herramientas ha probado para que el centro pueda orientar el nivel.', links.consult('Grupos de extraescolares'), 'Consultar con un centro')}</div>`);
+  <section class="paper15"><div class="container">
+    <h1>Grupos por edades</h1>
+    <div class="directory15">${grupos.map(g => `<a href="${links.page('edades/'+g.id)}" id="${g.id}">${projectPhoto(links,g)}<strong>${g.edad} años</strong><h2>${g.nombre}</h2><p>${g.titulo}</p><span aria-hidden="true">→</span></a>`).join('')}</div>
+    <p class="guide15">¿Ya tiene experiencia? <a href="${links.consult('Grupos de extraescolares')}">Cuéntanos qué ha probado</a> y te orientamos.</p>
+  </div></section>`);
 
 for (const group of grupos) {
   add(`edades/${group.id}`, group.nombre, group.resumen, (links) => `
-    <section class="group-hero age-panel" id="${group.tema}"><div class="container group-hero-inner"><div>${heading(group.nombre, group.resumen, `${group.edad} años · Extraescolares`)}<a class="button button-outline" href="${escape(links.consult(`${group.nombre} (${group.edad} años)`))}">Consultar grupo</a></div>${figure(links.assets, group, 'age-image group-figure')}</div></section>
-    <section class="container group-project"><div class="group-example"><p class="project-label">Proyecto de ejemplo</p><h2>${group.proyecto}</h2><p>${group.descripcionProyecto}</p><ol class="project-steps">${group.pasos.map((step) => `<li>${step}</li>`).join('')}</ol></div><aside><h2>Qué se trabaja</h2><ul>${group.materias.map((item) => `<li>${item}</li>`).join('')}</ul><p>Consulta programación y disponibilidad en tu sede.</p></aside></section>
-    <div class="container page-end">${callout('Encuentra tu sede', 'Pregunta por horarios y plazas de este grupo.', links.consult(group.nombre), `Consultar ${group.nombre}`)}<p class="back-link"><a class="text-link" href="${links.page('edades')}">Ver todos los grupos</a></p></div>`, { ancestors: [['edades', 'Por edades']] });
+    <article class="paper15" id="${group.tema}">
+      <div class="container">
+        <nav class="tabs15" aria-label="Cambiar de grupo">${grupos.map(g=>`<a href="${links.page('edades/'+g.id)}" ${g===group?'aria-current="page"':''} aria-label="${g.nombre}, ${g.edad} años">${g.edad} años</a>`).join('')}</nav>
+        <div class="spread15">
+          <div class="story15">
+            <h1>${group.nombre}</h1>
+            <p>${group.resumen}</p>
+            <figure>${escena(group.id)}<figcaption>${group.materias.join(' · ')}</figcaption></figure>
+          </div>
+          <div id="proyecto">${ejemplo(group)}
+            <h3>Qué aprenden</h3><p>${retos[group.id].skill}</p>
+          </div>
+        </div>
+      </div>
+    </article>`);
 }
 
 add('actividades', 'Actividades tecnológicas', 'Extraescolares, vacaciones, talleres y formación para centros, docentes y adultos.', (links) => `
-  <div class="container"><div class="activities-lead">${heading('Actividades tecnológicas', 'En el curso, en vacaciones o una mañana suelta. Elige el formato y mira qué puede hacer en el taller.')}</div>
-    <section class="activity-formats" aria-label="Formatos para familias">
-      <a class="activity-feature" href="${links.page('actividades/extraescolares-tecnologicas')}"><img src="${links.assets}/montaje-robot.jpg" width="1350" height="900" loading="lazy" alt="Manos montando un robot rojo"><div><p>Una tarde a la semana</p><h2>Extraescolares</h2><span>Robótica y programación durante el curso.</span></div></a>
-      <div class="activity-format-list">${actividades.slice(1, 3).map((activity) => `<article><p>${activity.momento}</p><h2><a href="${links.page(`actividades/${activity.id}`)}">${activity.nombre}</a></h2><p>${activity.intro}</p></article>`).join('')}</div>
+  <section class="agenda10"><div class="container">
+    <h1>Actividades tecnológicas</h1>
+    <p>Una tarde a la semana, unas mañanas en vacaciones o un sábado para probar.</p>
+    <div class="formats10">${formatosPortada.map((f,i)=>`<a href="${links.page('actividades/'+f.id)}">
+      <img src="${links.assets}/taller/${['pista','mesa-1','mesa-2'][i]}.webp" alt="">
+      <strong>${['Durante el curso','Verano, Navidad y Semana Santa','Talleres puntuales'][i]}</strong>
+      <h2>${f.titulo}</h2><p>${['En cada sesión retomamos el proyecto. Un robot que hoy avanza en línea recta puede aprender a seguir una pista.','Varias mañanas para desarrollar una idea, como diseñar una pieza en 3D, imprimirla y probar el encaje.','Una sesión para descubrir una técnica, como montar un circuito y encender el primer LED. También en familia.'][i]}</p>
+      </a>`).join('')}</div>
+  </div></section>
+  <div class="container">
+    <section class="technology-section" id="tecnologias" aria-labelledby="tecnologias-titulo">
+      <div class="section-heading"><h2 id="tecnologias-titulo">Qué podrían construir</h2></div>
+      <div class="tech-filter" hidden aria-label="Filtrar por actividad">${['Todos','Montar','Diseñar','Programar'].map((name,i)=>`<button type="button" data-filter="${['all','montar','disenar','programar'][i]}" aria-pressed="${i===0}">${name}</button>`).join('')}</div>
+      <span class="sr-only" id="tech-results" role="status"></span>
+      <ul class="technology-list list13">${tecnologias.map(t=>`<li data-area="${t.area}"><h3>${t.nombre}</h3><p><strong>Aprenden a</strong> ${t.aprenden[0].toLowerCase()+t.aprenden.slice(1)}</p><p><strong>Ejemplos</strong> ${t.ideas}</p></li>`).join('')}</ul>
     </section>
-    <section class="activity-other" aria-labelledby="otros-formatos"><h2 id="otros-formatos">Colegios, docentes y grupos</h2><div>${actividades.slice(3).map((activity) => `<a href="${links.page(`actividades/${activity.id}`)}"><strong>${activity.nombre}</strong><span>${activity.momento}</span></a>`).join('')}</div></section>
-    <section class="technology-section" id="tecnologias" aria-labelledby="tecnologias-titulo"><div class="section-heading"><h2 id="tecnologias-titulo">Qué podrían construir</h2><p>Explora proyectos de ejemplo para montar, diseñar o programar.</p></div>
-    <div class="tech-filter" aria-label="Filtrar proyectos" hidden><button type="button" data-filter="all" aria-pressed="true">Todos</button><button type="button" data-filter="montar" aria-pressed="false">Montar</button><button type="button" data-filter="disenar" aria-pressed="false">Diseñar</button><button type="button" data-filter="programar" aria-pressed="false">Programar</button></div>
-    <p class="sr-only" id="tech-results" role="status"></p><ul class="technology-list">${tecnologias.map((tech) => `<li data-area="${tech.area}"><h3>${tech.nombre}</h3><p>${tech.proyecto}</p><a class="text-link" href="${links.page(`edades/${tech.grupo}`)}">${gruposById[tech.grupo].nombre}</a></li>`).join('')}</ul></section>
   </div>`);
 
 for (const activity of actividades) {
@@ -190,60 +208,100 @@ for (const activity of actividades) {
     <div class="container detail-page">${heading(activity.nombre, activity.intro, activity.momento)}
       <div class="content-layout">${sectionRows(activity.secciones)}<aside class="reading-aside"><h2>Qué se trabaja</h2><ul>${activity.temas.map((item) => `<li>${item}</li>`).join('')}</ul><a class="button button-outline" href="${escape(links.consult(activity.nombre))}">Consultar con un centro</a></aside></div>
       ${activity.id === 'extraescolares-tecnologicas' ? callout('Grupos por edad', 'Consulta los contenidos desde Peque Maker hasta Professional.', links.page('edades'), 'Ver itinerarios') : ''}
-      ${activity.id === 'centros-educativos' ? callout('¿Organizáis una jornada TIC?', 'Explora opciones de robótica, realidad virtual y talleres para eventos.', links.page('eventos'), 'Ver Xperience') : ''}
       ${faq(activity.preguntas)}
-    </div>`, { ancestors: [['actividades', 'Actividades']] });
+    </div>`);
 }
 
-add('centros', 'Nuestros centros', 'Murcia, Tres Cantos y Huércal-Overa.', (links) => `
-  <section class="location-header"><div class="container">${heading('Nuestros centros', 'Elige una sede para consultar grupos, actividades, horarios y plazas.')}
-  ${visitCenters(links)}</div></section>`);
-
 add('contacto', 'Contacta con Conectados', 'Contacta con la sede que te interese para consultar actividades y plazas.', (links) => `
-  <div class="container detail-page">${heading('Contacta con Conectados', 'Escribe o llama a tu sede para consultar grupos, horarios, talleres o plazas.')}
+  <div class="container detail-page">${heading('Contacto', 'Pregúntanos por horarios, plazas o por el grupo que mejor encaja.')}
     <p id="center-context" class="contact-context" role="status" hidden></p>
-    ${centerAddresses(links)}
-    <section class="office-hours"><h2>Horario de atención publicado</h2><dl><div><dt>Lunes a viernes</dt><dd>8:00–19:00</dd></div><div><dt>Sábado</dt><dd>8:00–14:00</dd></div><div><dt>Domingo</dt><dd>Cerrado</dd></div></dl><p>Consulta con cada sede su horario de clases.</p></section>
-    ${callout('¿Buscas tecnología para un evento?', 'Para consultar equipos, disponibilidad y montaje, cuéntanos qué estás organizando.', links.page('eventos', '#presupuesto'), 'Pedir presupuesto')}
+    <section class="contact-centers" aria-labelledby="centros-titulo"><h2 id="centros-titulo">Nuestros centros</h2>${visitCenters(links)}</section>
+    <div class="contact-layout">
+      <section class="contact-panel" id="escribenos" aria-labelledby="mensaje-titulo">
+        <h2 id="mensaje-titulo">Escríbenos</h2>
+        <form class="contact-form" id="contact-form" hidden>
+          <div class="contact-fields">
+            <label>Nombre<input name="nombre" autocomplete="given-name" maxlength="70" required></label>
+            <label>Apellidos<input name="apellidos" autocomplete="family-name" maxlength="100" required></label>
+            <label>Correo electrónico<input name="correo" type="email" autocomplete="email" maxlength="254" required></label>
+            <label><span>Teléfono <small>(opcional)</small></span><input name="telefono" type="tel" autocomplete="tel" maxlength="35"></label>
+          </div>
+          <label>¿A qué sede quieres escribir?<select name="destino"><option value="info@conectados.es">Consulta general</option>${sedes.map((center) => `<option value="${center.email}">${center.nombre}</option>`).join('')}</select></label>
+          <label>Mensaje<textarea name="mensaje" rows="5" maxlength="1500" placeholder="¿En qué podemos ayudarte?" required></textarea></label>
+          <button class="button" type="submit">Abrir consulta en mi correo</button>
+        </form>
+        <noscript><p>Escríbenos a <a href="mailto:info@conectados.es">info@conectados.es</a>.</p></noscript>
+      </section>
+      <div class="contact-side">
+      <aside class="contact-hours" aria-labelledby="horario-titulo">
+        <h2 id="horario-titulo">Horario de atención</h2>
+        <dl><div><dt>Lunes a viernes</dt><dd>8:00–19:00</dd></div><div><dt>Sábado</dt><dd>8:00–14:00</dd></div><div><dt>Domingo</dt><dd>Cerrado</dd></div></dl>
+        <a class="text-link" href="mailto:info@conectados.es">info@conectados.es</a>
+      </aside>
+    <section class="contact-newsletter" id="newsletter" aria-labelledby="newsletter-titulo">
+      <div><h2 id="newsletter-titulo">Novedades de Conectados</h2><p>Recibe noticias sobre matrículas, talleres y escuelas de vacaciones.</p></div>
+      <div>
+        <form class="newsletter-form" id="newsletter-form" hidden>
+          <label class="sr-only" for="newsletter-email">Tu correo electrónico</label>
+          <input id="newsletter-email" name="correo" type="email" autocomplete="email" maxlength="254" placeholder="Tu correo electrónico" required>
+          <button class="button" type="submit">Solicitar suscripción</button>
+        </form>
+        <noscript><a class="text-link" href="mailto:info@conectados.es?subject=Solicitud%20de%20suscripci%C3%B3n">Solicitar suscripción por correo</a></noscript>
+        <a class="newsletter-privacy" href="${links.page('privacidad')}">Política de privacidad</a>
+      </div>
+    </section>
+      </div>
+    </div>
   </div>`);
 
 for (const center of sedes) {
   add(`contacto/${center.id}`, center.nombre, `Academia de Conectados en ${center.nombre}.`, (links) => {
     const phone = `+34${center.telefono.replaceAll(' ', '')}`;
     const email = escape(mailto(center.email, `Consulta al centro de ${center.nombre}`));
-    return `<div class="container detail-page"><div class="location-detail"><div>${heading(center.nombre, 'Consulta las actividades, niveles y próximas fechas de esta sede.', center.provincia)}<address>${center.direccion}<br>${center.postal}</address><div class="actions"><a class="button" href="tel:${phone}">Llamar</a><a class="button button-outline" href="${email}">Escribir por correo</a>${center.whatsapp ? `<a class="text-link" href="https://wa.me/${phone.slice(1)}">WhatsApp</a>` : ''}</div></div><div class="location-art location-detail-art"><span>${center.provincia}</span><img src="${links.assets}/marca/${center.mapa}" width="${center.dimensiones[0]}" height="${center.dimensiones[1]}" alt=""><a class="button button-ice" href="${escape(googleMapsLink(center))}">Ver en Google Maps</a></div></div>
+    return `<div class="container detail-page"><p id="center-context" class="contact-context" role="status" hidden></p><div class="location-detail"><div>${heading(center.nombre, 'Consulta las actividades, niveles y próximas fechas de esta sede.', center.provincia)}<address>${center.direccion}<br>${center.postal}</address><div class="actions"><a class="button" href="tel:${phone}">Llamar</a><a class="button button-outline center-email" href="${email}" data-email="${center.email}">Escribir por correo</a>${center.whatsapp ? `<a class="text-link" href="https://wa.me/${phone.slice(1)}">WhatsApp</a>` : ''}</div></div><div class="location-art location-detail-art"><span>${center.provincia}</span><img src="${links.assets}/marca/${center.mapa}" width="${center.dimensiones[0]}" height="${center.dimensiones[1]}" alt=""><a class="button button-ice" href="${escape(googleMapsLink(center))}">Ver en Google Maps</a></div></div>
       <div class="content-rows">${actividades.slice(0, 3).map((activity) => `<section class="content-row"><h2><a href="${links.page(`actividades/${activity.id}`)}">${activity.nombre}</a></h2><p>${activity.intro}</p></section>`).join('')}</div></div>`;
-  }, { ancestors: [['centros', 'Centros']] });
+  });
 }
 
 add('conocenos', 'Conócenos', 'Cómo se aprende tecnología en Conectados.', (links) => `
-  <div class="container detail-page"><div class="about-lead"><div>${heading('Cómo trabajamos en Conectados', 'Una escuela tecnológica para niños y adolescentes, donde la práctica empieza con un reto que se puede construir y comprobar.')}</div>
-  <figure class="hero-image about-photo"><img src="${links.assets}/taller.webp" width="1030" height="579" alt="Manos conectando cables a un circuito junto a un ordenador"><figcaption>Programación y electrónica</figcaption></figure></div>
+  <div class="container detail-page">${heading('Cómo trabajamos en Conectados', 'Una escuela tecnológica para niños y adolescentes, donde la práctica empieza con un reto que se puede construir y comprobar.')}
+  <img class="bench" src="${links.assets}/taller/mesa-4.webp" alt="Cuaderno de diseño y engranajes sobre la mesa de trabajo">
   ${sectionRows([['Aprendizaje práctico', 'Cada grupo parte de un problema concreto. Primero lo descompone en pasos, después prueba una solución y ajusta lo que no funciona.'], ['Trabajo por edades y nivel', 'La forma de trabajar cambia con la edad. Los pequeños construyen y prueban instrucciones sencillas. Los mayores profundizan en programación, diseño y electrónica.'], ['Una escuela abierta a los centros', 'Además de los grupos de academia, trabajamos con centros educativos en extraescolares, talleres y jornadas tecnológicas.']])}
-  ${callout('¿Quieres saber qué grupo encaja?', 'Consulta los tramos de edad y los proyectos de ejemplo.', links.page('edades'), 'Ver grupos por edad')}</div>`);
+  ${callout('¿Quieres saber qué grupo encaja?', 'Consulta los tramos de edad y los proyectos de ejemplo.', links.page('edades'), 'Ver grupos por edad')}
+</div>`);
 
 add('franquiciate', 'Franquíciate', 'Consulta sobre la red de escuelas tecnológicas Conectados.', (links) => `
   <div class="container detail-page">${heading('Franquíciate con Conectados', 'Si te interesa abrir una escuela tecnológica, contacta con el equipo para conocer cómo funciona la red.')}
   ${sectionRows([['El modelo educativo', 'Extraescolares de programación, robótica y tecnología desde los 4 años, con talleres y escuelas en vacaciones.'], ['Primera conversación', 'Cuéntanos la ciudad, tu experiencia y en qué punto está el proyecto. El equipo puede explicarte el modelo y las condiciones vigentes.']])}
   ${callout('Habla con el equipo', 'Indica la localidad en la que te gustaría abrir la escuela.', mailto('info@conectados.es', 'Consulta sobre franquicias Conectados'), 'Consultar franquicia')}</div>`);
 
-add('newsletter', 'Newsletter', 'Consulta cómo recibir novedades de Conectados.', (links) => `
-  <div class="container detail-page newsletter-page">${heading('Newsletter de Conectados', 'Recibe novedades sobre matrículas, escuelas de vacaciones y talleres tecnológicos.')}
-    <section class="newsletter-request"><h2>Solicita el alta por correo</h2><p>Usa el correo en el que quieras recibir las novedades. Se abrirá un mensaje para que envíes tu solicitud al equipo.</p><a class="button" href="${escape(mailto('info@conectados.es', 'Solicitud de alta en la newsletter', 'Hola, me gustaría recibir las novedades de Conectados en esta dirección de correo. Gracias.'))}">Solicitar suscripción</a><p class="newsletter-note">El equipo deberá confirmar el alta. <a class="text-link" href="${links.page('privacidad')}">Información sobre privacidad</a></p></section>
-  </div>`);
+add('privacidad', 'Privacidad', 'Política de privacidad de Conectados.', (links) => `
+  <div class="container detail-page">${heading('Privacidad', 'Información sobre el tratamiento de datos en Conectados.')}<p><a class="text-link" href="https://www.conectados.es/privacidad/">Consultar la política de privacidad de Conectados</a></p><p><a class="text-link" href="${links.page('contacto')}">Contactar con Conectados</a></p></div>`);
 
-add('privacidad', 'Privacidad', 'Información sobre el uso de datos en esta maqueta.', (links) => `
-  <div class="container detail-page">${heading('Privacidad', 'Información sobre las consultas realizadas desde esta maqueta.')}${sectionRows([['Consultas y presupuestos', 'La web prepara un borrador en tu navegador. Si decides enviarlo, la consulta se tramita desde tu aplicación de correo.'], ['Newsletter', 'La solicitud se envía por correo y requiere confirmación del equipo.']])}<p class="back-link"><a class="text-link" href="https://www.conectados.es/privacidad/">Consultar la política publicada por Conectados</a></p><p><a class="text-link" href="${links.page('contacto')}">Contactar con Conectados</a></p></div>`);
+add('cookies', 'Cookies', 'Política de cookies de Conectados.', (links) => `
+  <div class="container detail-page">${heading('Cookies', 'Información sobre cookies y enlaces externos.')}
+  ${sectionRows([['Enlaces externos', 'Google Maps y las redes sociales aplican sus propias políticas de cookies.']])}<p><a class="text-link" href="https://www.conectados.es/cookies/">Consultar la política de cookies de Conectados</a></p><p><a class="text-link" href="${links.page('privacidad')}">Privacidad</a></p></div>`);
 
-add('cookies', 'Cookies', 'Información sobre las cookies de esta maqueta.', (links) => `
-  <div class="container detail-page">${heading('Cookies', 'La maqueta utiliza recursos locales y carece de scripts de seguimiento.')}${sectionRows([['Vista previa privada', 'El servicio que aloja la vista previa puede utilizar su propia sesión para controlar el acceso.'], ['Enlaces externos', 'Los enlaces a Google Maps, redes sociales y otras webs abren servicios externos que aplican sus propias políticas.']])}<p class="back-link"><a class="text-link" href="https://www.conectados.es/cookies/">Consultar la política publicada por Conectados</a></p><p><a class="text-link" href="${links.page('privacidad')}">Privacidad de la maqueta</a></p></div>`);
+for (const route of ['eventos', 'propuestas/xperience']) {
+  add(route, 'Conectados Xperience · Diseña tu evento', 'Elige experiencias para tu evento y consulta disponibilidad.',
+    links => eventosBody.replaceAll('{{assets}}',links.assets), { event:true });
+}
 
-add('eventos', 'Conectados Xperience · Eventos', 'Alquiler de equipos de robótica y experiencias tecnológicas para eventos.', (links) => eventosBody.replaceAll('{{assets}}', links.assets), { event: true });
+if (process.argv.includes('--propuestas')) {
+  const { registrar } = await import('./propuestas.mjs');
+  registrar(add, formatosPortada);
+}
 
 for (const specification of pages) {
-  const { route, title, intro, render, ancestors = [], event = false } = specification;
+  const { route, title, intro, render, event = false } = specification;
   const links = makeLinks(route);
-  const breadcrumbs = route && !event ? breadcrumb(links, ancestors, title) : '';
+  const preview19 = route === 'propuestas/xperience';
+  const review = !preview19 && route.startsWith('propuestas/');
+  const nav = review ? { ...links, page: (to) => {
+    if (!to) return '#contenido';
+    if (to === 'edades' || to === 'actividades') return '#' + to;
+    return links.page(to);
+  }} : links;
   const markup = `<!doctype html>
 <html lang="es">
 <head>
@@ -256,12 +314,16 @@ for (const specification of pages) {
   <link rel="icon" href="${links.assets}/favicon.png">
   <link rel="stylesheet" href="${links.assets}/styles.css">
   <link rel="stylesheet" href="${links.assets}/sitio.css">
-  <script defer src="${links.assets}/main.js"></script>
+  ${event ? `<link rel="stylesheet" href="${links.assets}/xperience19.css"><script defer src="${links.assets}/xperience19.js"></script>` : ''}<script defer src="${links.assets}/main.js"></script>${(route === '' || route === 'actividades' || route === 'edades' || route.startsWith('edades/')) ? `
+  <link rel="stylesheet" href="${links.assets}/cuaderno.css">
+  <script defer src="${links.assets}/cuaderno.js"></script>` : ''}${review ? `
+  <link rel="stylesheet" href="../comparar.css">
+  <script defer src="../comparar.js"></script>` : ''}
 </head>
 <body class="${event ? 'events' : 'academy'}">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
-  ${header(route, links, event)}
-  <main id="contenido">${breadcrumbs}${render(links)}</main>
+  ${header(preview19 ? 'eventos' : route, preview19 ? {...links, page: (to) => to === 'eventos' ? '#contenido' : links.page(to)} : nav, event)}
+  <main id="contenido">${render(links)}</main>
   ${footer(links)}
 </body>
 </html>
@@ -271,4 +333,28 @@ for (const specification of pages) {
   await writeFile(path.join(directory, 'index.html'), markup, 'utf8');
 }
 
-console.log(`${pages.length} páginas generadas en ${output}`);
+const redirects = [
+  ...['centros-educativos','escuela-de-adultos','cursos'].map(slug => ['actividades/'+slug,'actividades','','Ir a Actividades']),
+  ['centros', 'contacto', '', 'Ir a Contacto'],
+  ['newsletter', 'contacto', '#newsletter', 'Ir a la newsletter'],
+];
+
+for (const [oldRoute, newRoute, hash, label] of redirects) {
+  const directory = path.join(output, oldRoute);
+  const target = href(oldRoute, newRoute, hash);
+  await mkdir(directory, { recursive: true });
+  await writeFile(path.join(directory, 'index.html'), `<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="refresh" content="0; url=${target}">
+  <title>${label} · Conectados</title>
+</head>
+<body><main><h1>${label}</h1><p><a href="${target}">${label}</a></p></main></body>
+</html>
+`, 'utf8');
+}
+
+console.log(`${pages.length} páginas y ${redirects.length} redirecciones generadas en ${output}`);

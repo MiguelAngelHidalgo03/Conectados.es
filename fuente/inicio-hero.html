@@ -1,17 +1,21 @@
-<section class="workbench-hero" aria-labelledby="inicio-titulo">
-  <div class="container workbench-layout">
-    <div class="workbench-copy">
-      <p class="hero-kicker">Escuela tecnológica desde los 4 años</p>
-      <h1 id="inicio-titulo">Aprender<br> construyendo</h1>
-      <p>Robótica, programación y diseño 3D para niños y adolescentes. Cada edad tiene un reto a su medida.</p>
-      <div class="workbench-actions">
-        <a class="button" href="#edades">Encuentra su grupo</a>
-        <a class="text-link" href="{{actividades}}">Explorar actividades</a>
-      </div>
-    </div>
-    <figure class="workbench-photo">
-      <img src="{{assets}}/robotica-en-equipo.jpg" width="1350" height="900" fetchpriority="high" alt="Varios niños y una profesora montan un robot rojo en una mesa de robótica">
-      <figcaption>Robótica en equipo</figcaption>
-    </figure>
+<section class="desk13" id="edades" aria-labelledby="pregunta13">
+ <div class="container work13">
+  <div class="intro13">
+   <p>Escuela de tecnología desde los 4 años</p>
+   <h1 id="pregunta13">¿Qué te gustaría <em>aprender?</em></h1>
+   <p id="help13">Elige un objeto para descubrir un proyecto y el grupo que lo trabaja.</p>
+   <a class="button" href="edades/index.html">Grupos por edades →</a>
   </div>
+  <div class="tools13" aria-label="Explorar por intereses" role="group">{{tools}}</div>
+ </div>
 </section>
+<dialog class="detail15" aria-labelledby="topic15" aria-describedby="info15">
+ <div class="scene15"><div aria-hidden="true"><span></span></div></div>
+ <div class="copy15">
+  <button type="button" class="back15" autofocus>← Volver a la mesa</button>
+  <h2 id="topic15"></h2>
+  <p id="info15"></p>
+  <p class="age15"></p>
+  <a class="button"></a>
+ </div>
+</dialog>

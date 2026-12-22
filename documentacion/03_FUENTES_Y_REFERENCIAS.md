@@ -31,10 +31,37 @@
 
 - El logo de Conectados, los tres mapas, Kit Digital, INFO y FEDER provienen de los archivos públicos que utiliza la web original. Las capturas aportadas sirven de referencia para su ubicación y organización.
 - La versión horizontal de Conectados Xperience y la ficha con su paleta proceden de las imágenes aportadas por la empresa.
-- La fotografía azul de realidad virtual de Xperience es [Pexels 7562023](https://www.pexels.com/photo/a-man-with-a-virtual-reality-headset-and-controllers-7562023/), de SHVETS production. Sirve de referencia visual.
+- La fotografía azul de realidad virtual utilizada en V5 era [Pexels 7562023](https://www.pexels.com/photo/a-man-with-a-virtual-reality-headset-and-controllers-7562023/), de SHVETS production. Sirve de referencia visual.
 - El botón de cada sede abre su ficha de lugar a través de [Google Maps URLs](https://developers.google.com/maps/documentation/urls/get-started), con el identificador de la sede.
-- La fotografía de aula y varias fotos de proyectos se reutilizan de la maqueta V1, que las tomó de imágenes ya publicadas en Conectados. Visor y circuito proceden de [Pexels 8348740](https://www.pexels.com/photo/8348740/) y [Pexels 159220](https://www.pexels.com/photo/159220/). Son imágenes ilustrativas, no inventario ni instalaciones comprobadas.
 - Las licencias de las tipografías Barlow y Barlow Condensed acompañan a la V1 en `assets/`.
 
-- Las nuevas fotos de la academia proceden de [Pexels 7869085](https://www.pexels.com/photo/children-making-robots-7869085/), [Pexels 7869033](https://images.pexels.com/photos/7869033/pexels-photo-7869033.jpeg) y [Pexels 33920046](https://www.pexels.com/photo/young-students-engaged-in-robotics-workshop-33920046/).
 - La adaptación de Xperience se produjo a partir del logo suministrado. El encargo para la imagen fue conservar la X de circuito, la letra inclinada y el lema, con transparencia auténtica, bordes nítidos y sin el bloque azul de fondo.
+
+## Archivo de fotografías utilizadas en V5
+
+| Recurso WebP | Autor y fuente | Licencia y cambios |
+| --- | --- | --- |
+| `proyecto-robot.webp` | Simonwilmot, [Basic robot.jpg](https://commons.wikimedia.org/wiki/File:Basic_robot.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Conversión a WebP. |
+| `proyecto-robot-educativo.webp` | Arduino SA, [Arduino Robot Top.jpg](https://commons.wikimedia.org/wiki/File:Arduino_Robot_Top.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Conversión a WebP. |
+| `proyecto-circuito.webp` | Matteog2002, [Arduino con breadboard.jpg](https://commons.wikimedia.org/wiki/File:Arduino_con_breadboard.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Redimensionado y conversión a WebP. |
+| `proyecto-impresion.webp` | Jakub Zerdzicki, [Impresora 3D](https://www.pexels.com/photo/3d-printer-18428283/) | [Licencia Pexels](https://www.pexels.com/license/). Redimensionado y conversión a WebP. |
+| `proyecto-videojuegos.webp` | Click Jeth, [Consola portátil](https://www.pexels.com/photo/handheld-console-27375885/) | [Licencia Pexels](https://www.pexels.com/license/). Redimensionado y conversión a WebP. |
+
+La V6 retira las fotografías externas de la interfaz y del directorio que se publica. Los archivos derivados de Wikimedia Commons conservan la licencia indicada en la tabla.
+
+## Imágenes de la V7
+
+Los doce archivos de `assets/taller/` proceden de las propuestas visuales y de una serie de imágenes generadas para esta maqueta. Ilustran el tipo de actividad. No acreditan autoría del alumnado ni disponibilidad de equipos.
+
+## V9 · Proyectos ilustrativos
+
+[Extraescolares de Conectados Murcia](https://www.conectados.es/actividades/extraescolares-tecnologicas/extraescolares-murcia/) detalla las edades y materias. Publica también programación de videojuegos con Unity desde los 12 años. Mostrar el salto en Professional es una elección editorial y no restringe el acceso a videojuegos. [Sábados tecnológicos](https://www.conectados.es/actividades/sabados-tecnologicos/) describe talleres puntuales y creación de videojuegos con Scratch.
+
+La [luz nocturna de micro:bit](https://microbit.org/es-es/projects/make-it-code-it/nightlight/) inspira el principio de control de la farola. La ilustración fotográfica `assets/taller/farola.webp` se generó para esta web. No representa una instalación, un montaje eléctrico verificado ni un trabajo de alumnado. Los cinco retos se diseñaron para explicar las materias, sin atribuirlos al temario de una sede.
+
+| Grupo | Materia publicada | Decisión que prueba la visita |
+| --- | --- | --- |
+| Peque Maker, 4–7 | Robótica e iniciación a la programación | Elegir la orden para entregar una carta |
+| Mini Maker, 8–10 | Diseño e impresión 3D | Ajustar los agujeros de un soporte |
+| Creative Maker, 11–14 | Electrónica y programación avanzada | Observar el cambio de aviso al variar la distancia |
+| Professional, 15+ | Programación de videojuegos | Buscar la distancia mínima para saltar un hueco |

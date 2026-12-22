@@ -94,12 +94,69 @@ const centerContext = document.getElementById('center-context');
 if (centerContext) {
   const topic = new URLSearchParams(location.search).get('consulta')?.trim().slice(0, 140);
   if (topic) {
-    centerContext.textContent = `Consulta sobre ${topic}. Elige un centro para contactar.`;
+    const centerLinks = document.querySelectorAll('.visit-hit');
+    const nextStep = centerLinks.length ? ' Elige un centro para contactar.' : '';
+    centerContext.textContent = `Consulta sobre ${topic}.${nextStep}`;
+    for (const link of centerLinks) {
+      const url = new URL(link.getAttribute('href'), location.href);
+      url.searchParams.set('consulta', topic);
+      link.href = url.href;
+    }
     centerContext.hidden = false;
     for (const link of document.querySelectorAll('.center-email[data-email]')) {
       link.href = `mailto:${link.dataset.email}?subject=${encodeURIComponent(`Consulta sobre ${topic}`)}`;
     }
   }
+}
+
+function composeEmail(recipient, subject, lines) {
+  const query = `subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\r\n'))}`;
+  return `mailto:${recipient}?${query}`;
+}
+
+const contactForm = document.getElementById('contact-form');
+if (contactForm) {
+  const fields = contactForm.elements;
+  const topic = new URLSearchParams(location.search).get('consulta')?.trim().slice(0, 140);
+  const requiredText = ['nombre', 'apellidos', 'mensaje'].map((name) => fields.namedItem(name));
+  for (const field of requiredText) {
+    field.addEventListener('input', () => field.setCustomValidity(''));
+  }
+  contactForm.hidden = false;
+  contactForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    for (const field of requiredText) {
+      field.setCustomValidity(field.value.trim() ? '' : 'Completa este campo.');
+    }
+    if (!contactForm.reportValidity()) return;
+
+    const value = (name) => fields.namedItem(name).value.trim();
+    const lines = [
+      value('mensaje'),
+      '',
+      `Nombre: ${value('nombre')} ${value('apellidos')}`,
+      `Correo: ${value('correo')}`,
+    ];
+    const phone = value('telefono');
+    if (phone) lines.push(`Teléfono: ${phone}`);
+    const center = fields.namedItem('destino').selectedOptions[0];
+    const subject = topic ? `Consulta sobre ${topic}` : `Consulta · ${center.textContent}`;
+    location.href = composeEmail(center.value, subject, lines);
+  });
+}
+
+const newsletterForm = document.getElementById('newsletter-form');
+if (newsletterForm) {
+  newsletterForm.hidden = false;
+  newsletterForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const email = newsletterForm.elements.namedItem('correo').value.trim();
+    location.href = composeEmail('info@conectados.es', 'Solicitud de suscripción a la newsletter', [
+      'Me gustaría recibir las novedades de Conectados.',
+      '',
+      `Correo: ${email}`,
+    ]);
+  });
 }
 
 const techFilter = document.querySelector('.tech-filter');
@@ -174,7 +231,7 @@ if (quote) {
     draft.value = lines.join('\r\n');
     emailLink.href = `mailto:info@conectados.es?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(draft.value)}`;
     result.hidden = false;
-    emailLink.focus();
+    emailLink.click();
   });
   document.getElementById('quote-copy').addEventListener('click', async () => {
     try {
@@ -184,7 +241,18 @@ if (quote) {
       draft.hidden = false;
       draft.focus();
       draft.select();
-      status.textContent = 'El borrador está seleccionado para copiarlo.';
+      status.textContent = 'Texto seleccionado para copiar.';
     }
   });
+}
+
+const academyBar=document.querySelector('.academy .site-header');
+if(academyBar){
+  function resizeBar(){
+    if(scrollY>48) academyBar.classList.add('compact18');
+    else if(scrollY<12) academyBar.classList.remove('compact18');
+  }
+  window.addEventListener('scroll',resizeBar,{passive:true});
+  window.addEventListener('pageshow',resizeBar);
+  resizeBar();
 }

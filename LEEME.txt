@@ -1,7 +1,10 @@
-Conectados · Parche V4 sobre la V3 de Conectados
+Conectados · Parche V20 para V18 o V19
 
-Extrae este ZIP dentro de la carpeta que contiene el index.html de la V3.
+Extrae el contenido dentro de Conectados, junto al index.html principal.
 Acepta sustituir los archivos coincidentes y conserva el resto.
+Entra en Xperience desde el menú o abre eventos/index.html.
+El encabezado debe mostrar «Tu público entra en acción» y el robot.
+Si ves el visor anterior, pulsa Ctrl + F5.
 
 Sirve la carpeta desde la terminal con «python -m http.server 8000»
 (o «py -m http.server 8000» en Windows) y abre http://localhost:8000/.
@@ -10,4 +13,4 @@ La web generada usa HTML, CSS y JavaScript. La documentación está en
 «documentacion/». Si editas el contenido de «fuente/», puedes regenerar
 las páginas con «node fuente/generar.mjs .» desde esa misma carpeta.
 
-El ZIP contiene únicamente altas y modificaciones respecto a la V3.
+El ZIP contiene solo los archivos nuevos o modificados. No hace falta borrar archivos.

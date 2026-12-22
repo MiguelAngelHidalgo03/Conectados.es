@@ -2,37 +2,33 @@ export const grupos = [
   {
     id: 'peque', nombre: 'Peque Maker', edad: '4–7', tema: 'peque',
     titulo: 'Sus primeros robots', resumen: 'Piezas, instrucciones sencillas y pequeños retos para descubrir cómo se mueve un robot.',
-    foto: 'peque.webp', alt: 'Un niño prueba un pequeño robot en una mesa', pie: 'Robótica de iniciación',
     materias: ['Robótica educativa', 'Primeros pasos en programación', 'Electrónica y ciencia'],
     proyecto: 'Guiar un robot hasta su destino',
-    descripcionProyecto: 'Preparar un recorrido sobre la mesa, elegir los movimientos y cambiar las instrucciones cuando el robot toma otro camino.',
+    descripcionProyecto: 'Recoge la estrella y guía al robot hasta la bandera con el menor número de pasos.',
     pasos: ['Ordenar los movimientos', 'Probar el recorrido', 'Ajustar las instrucciones'],
   },
   {
     id: 'mini', nombre: 'Mini Maker', edad: '8–10', tema: 'mini',
-    titulo: 'Un reto, varias soluciones', resumen: 'Montan mecanismos, prueban secuencias de programación y dan forma a sus ideas con diseño 3D.',
-    foto: 'montaje-robot.jpg', alt: 'Manos ajustando los cables de un robot rojo de ruedas', pie: 'Montaje y programación',
+    titulo: 'Diseño e impresión 3D', resumen: 'Montan mecanismos, prueban secuencias de programación y dan forma a sus ideas con diseño 3D.',
     materias: ['Robótica y programación básica', 'Electrónica', 'Diseño e impresión 3D'],
-    proyecto: 'Diseñar una pieza para un robot',
-    descripcionProyecto: 'Tomar una medida, dibujar una pieza en 3D y comprobar si encaja en el montaje. Si cambia el diseño, cambia la pieza.',
-    pasos: ['Medir la pieza', 'Diseñar en 3D', 'Comprobar el encaje'],
+    proyecto: 'Construir una caja de cambios',
+    descripcionProyecto: 'Diseña e imprime dos engranajes y descubre por qué uno gira más rápido que el otro.',
+    pasos: ['Diseñar las ruedas', 'Imprimir las piezas', 'Contar las vueltas'],
   },
   {
     id: 'creative', nombre: 'Creative Maker', edad: '11–14', tema: 'creative',
-    titulo: 'Del prototipo al proyecto', resumen: 'Combinar programación, electrónica y fabricación digital para dar forma a ideas propias en la Zona Maker.',
-    foto: 'prototipo-taller.jpg', alt: 'Dos jóvenes ajustan un prototipo electrónico en una mesa de trabajo', pie: 'Electrónica y prototipado',
+    titulo: 'Electrónica y programación', resumen: 'Combinan programación, electrónica y fabricación digital para dar forma a sus ideas en la Zona Maker.',
     materias: ['Robótica y programación avanzada', 'Creación de apps', 'Diseño e impresión 3D'],
-    proyecto: 'Programar un indicador de luz',
-    descripcionProyecto: 'Un montaje de ejemplo con Arduino conecta un sensor y un LED. El programa decide cuándo encender el LED según la luz detectada.',
+    proyecto: 'Programar un aviso de distancia',
+    descripcionProyecto: 'Programa una pantalla que te pide espacio cuando acercas la mano al sensor.',
     pasos: ['Conectar los componentes', 'Leer el sensor', 'Ajustar el programa'],
   },
   {
     id: 'professional', nombre: 'Professional', edad: '15+', tema: 'professional',
-    titulo: 'Videojuegos, web y proyectos propios', resumen: 'Profundizar en las herramientas que más les interesan, desde la programación de videojuegos hasta la robótica avanzada.',
-    foto: 'professional.webp', alt: 'Manos utilizando un teclado en un puesto de ordenador', pie: 'Creación digital',
+    titulo: 'Videojuegos, web y proyectos propios', resumen: 'Profundizan en las herramientas que más les interesan, desde la programación de videojuegos hasta la robótica avanzada.',
     materias: ['Programación de videojuegos', 'Modelado 3D e ilustración digital', 'Robótica y técnicas audiovisuales'],
     proyecto: 'Crear el primer nivel de un juego',
-    descripcionProyecto: 'Un ejemplo con Unity parte de un escenario sencillo. Después se añaden controles, una meta y una prueba con otra persona que lo juegue.',
+    descripcionProyecto: 'En Unity se ajusta el impulso del personaje hasta que pueda superar el hueco entre las plataformas.',
     pasos: ['Construir la escena', 'Programar los controles', 'Probar el nivel'],
   },
 ];
@@ -77,44 +73,49 @@ export const actividades = [
     ],
     preguntas: [['¿Todos los talleres son en familia?', 'Hay convocatorias individuales y en familia. Pregunta por el formato al consultar un taller.']],
   },
-  {
-    id: 'centros-educativos', nombre: 'Colegios e institutos', momento: 'Para centros educativos',
-    intro: 'Extraescolares de tecnología y propuestas para trabajar con grupos de Primaria y Secundaria.',
-    temas: ['Extraescolares', 'Jornadas tecnológicas', 'Formación docente'],
-    secciones: [
-      ['Extraescolares en el centro', 'Cuéntanos qué edades y horarios manejáis para estudiar una actividad durante el curso.'],
-      ['Jornadas puntuales', 'Para una jornada TIC, visita de grupo o Semana Cultural, consulta las experiencias y equipos de Xperience.'],
-      ['Formación para el profesorado', 'Solicita una propuesta para trabajar con programación, robótica u otros recursos tecnológicos en el aula.'],
-    ],
-    preguntas: [['¿Qué información os ayuda a preparar una propuesta?', 'Localidad, etapa educativa, número de participantes y fechas previstas. Si buscas una actividad puntual, indica también el espacio disponible.']],
-  },
-  {
-    id: 'escuela-de-adultos', nombre: 'Escuela de adultos', momento: 'Para adultos y docentes',
-    intro: 'Actividades para adultos con interés en tecnología y formación docente para llevar proyectos al aula.',
-    temas: ['Robótica', 'Recursos para el aula', 'Competencias digitales'],
-    secciones: [
-      ['Si quieres aprender desde el principio', 'Explica qué herramienta te interesa y qué experiencia tienes para que el centro pueda orientarte.'],
-      ['Si quieres aplicarlo en clase', 'Indica la etapa educativa y el material que usáis para enfocar la consulta en proyectos que puedas llevar al aula.'],
-    ],
-    preguntas: [['¿Hay horarios fijos?', 'Consulta con la sede las convocatorias y las opciones de formación.']],
-  },
-  {
-    id: 'cursos', nombre: 'Cursos a medida', momento: 'Formación por proyectos',
-    intro: 'Formación práctica en tecnología para grupos con un objetivo concreto.',
-    temas: ['Programación', 'Diseño 3D', 'Tecnología aplicada'],
-    secciones: [
-      ['Define el objetivo', 'Puede ser empezar con una herramienta, preparar un proyecto o trabajar una competencia digital con un grupo.'],
-      ['Cuéntanos cómo es el grupo', 'El nivel inicial, el número de participantes y el tiempo disponible sirven para plantear el contenido y el formato.'],
-    ],
-    preguntas: [['¿Puedo pedir una propuesta para mi organización?', 'Sí. Indica el objetivo y la localidad en la consulta para que el equipo pueda orientarte.']],
-  },
 ];
 
 export const tecnologias = [
-  { nombre: 'Robótica', area: 'montar', proyecto: 'Programar un recorrido y comprobar qué hace el robot en cada tramo.', grupo: 'peque' },
-  { nombre: 'Arduino', area: 'montar', proyecto: 'Leer un sensor y cambiar una luz con código.', grupo: 'creative' },
-  { nombre: 'Impresión 3D', area: 'disenar', proyecto: 'Dibujar una pieza, ajustar sus medidas y probar cómo encaja.', grupo: 'mini' },
-  { nombre: 'Diseño 3D', area: 'disenar', proyecto: 'Modelar un objeto y revisar su forma desde varios ángulos.', grupo: 'mini' },
-  { nombre: 'Unity', area: 'programar', proyecto: 'Construir la primera escena de un videojuego jugable.', grupo: 'professional' },
-  { nombre: 'Páginas web', area: 'programar', proyecto: 'Crear una página con HTML y CSS, y añadir una interacción con JavaScript.', grupo: 'professional' },
+  {
+    "nombre": "Robótica",
+    "area": "montar",
+    "grupo": "peque",
+    "aprenden": "Combinar motores y órdenes para dar movimiento a un mecanismo.",
+    "ideas": "Una barrera automática, un brazo con pinza o un coche que esquiva obstáculos."
+  },
+  {
+    "nombre": "Arduino",
+    "area": "montar",
+    "grupo": "creative",
+    "aprenden": "Leer sensores y programar la respuesta de un circuito.",
+    "ideas": "Un medidor de humedad para macetas, un piano de botones o un termómetro digital."
+  },
+  {
+    "nombre": "Impresión 3D",
+    "area": "disenar",
+    "grupo": "mini",
+    "aprenden": "Preparar el modelo, elegir la orientación y comprobar el acabado.",
+    "ideas": "Un sello con iniciales, una guía para cables o una caja con tapa."
+  },
+  {
+    "nombre": "Diseño 3D",
+    "area": "disenar",
+    "grupo": "mini",
+    "aprenden": "Combinar formas, ajustar medidas y comprobar el encaje en pantalla.",
+    "ideas": "Un engranaje, una maqueta de habitación o un laberinto para canicas."
+  },
+  {
+    "nombre": "Unity",
+    "area": "programar",
+    "grupo": "professional",
+    "aprenden": "Programar controles, detectar colisiones y guardar la puntuación.",
+    "ideas": "Un circuito contrarreloj, un puzle de puertas o una aventura con objetos ocultos."
+  },
+  {
+    "nombre": "Páginas web",
+    "area": "programar",
+    "grupo": "professional",
+    "aprenden": "Estructurar una página con HTML, darle estilo con CSS y añadir acciones con JavaScript.",
+    "ideas": "Una galería con filtros, un cuestionario o una agenda de conciertos."
+  }
 ];

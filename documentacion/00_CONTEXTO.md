@@ -18,6 +18,8 @@ Conectados Xperience es la línea de alquiler de equipos y actividades tecnológ
 
 ## Estado de la maqueta
 
-La V4 está preparada para revisión privada. Los textos de agenda, los precios y la disponibilidad dependen de la confirmación del equipo. Las fotografías ilustran actividades y habrá que sustituirlas por material autorizado de la academia y de sus equipos cuando esté disponible. La cabecera de Eventos usa una adaptación con transparencia de la imagen aportada. Conserva la X de circuito, el nombre, el lema y la paleta.
+La V20 está preparada para revisión privada. Los textos de agenda, los precios y la disponibilidad dependen de la confirmación del equipo. Las páginas principales muestran proyectos con imágenes ilustrativas, preguntas y ejemplos por edades. El siguiente paso editorial es fotografiar prototipos y equipos propios de Conectados. La cabecera de Eventos usa una adaptación con transparencia de la imagen aportada. Conserva la X de circuito, el nombre, el lema y la paleta.
+
+Contacto reúne las tarjetas de las tres sedes y da acceso a sus fichas. El acceso anterior a Centros redirige a Contacto. Las nuevas direcciones de marca están en [08_DIRECCIONES_DE_MARCA.md](08_DIRECCIONES_DE_MARCA.md).
 
 La web anterior muestra el boletín dentro de WordPress con una integración de Mailchimp. La maqueta permite solicitar el alta por correo y deja la confirmación al equipo. Para activar el alta automática se necesita el enlace oficial del formulario alojado de su audiencia de Mailchimp, o acceso autorizado a la integración que la empresa decida usar.
